@@ -193,12 +193,6 @@ struct NetworkView: View {
             text: $viewModel.searchText,
             prompt: "Search URL, headers, or body"
         )
-        .searchScopes($viewModel.searchScope) {
-            Text("All").tag(SearchScope.all)
-            Text("URL").tag(SearchScope.url)
-            Text("Headers").tag(SearchScope.headers)
-            Text("Body").tag(SearchScope.body)
-        }
         .toolbar {
             NetworkViewToolbar(
                 viewModel: viewModel,
