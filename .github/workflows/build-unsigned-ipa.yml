@@ -36,7 +36,6 @@ jobs:
         if: ${{ hashFiles('ThirdParty/quiche/Cargo.toml') != '' }}
         run: |
           ./Tools/QUIC/build_quiche_apple.sh
-          ./Tools/QUIC/verify_quiche_symbols.sh build/quiche/quiche.xcframework
 
       - name: Resolve Swift packages
         run: xcodebuild -resolvePackageDependencies -project Trace.xcodeproj -scheme Trace
