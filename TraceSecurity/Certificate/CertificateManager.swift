@@ -309,9 +309,11 @@ public class CertificateManager {
         SecurityLog.crypto.debug("event=crypto.rsa_keygen outcome=pending")
         var error: Unmanaged<CFError>?
         guard let privateKey = SecKeyCreateRandomKey(keyAttributes as CFDictionary, &error) else {
-            let errorDesc = error?.takeRetainedValue().localizedDescription ?? "unknown"
+            // takeRetainedValue() must be called exactly once for this unmanaged CFError.
+            let retainedError = error?.takeRetainedValue()
+            let errorDesc = retainedError?.localizedDescription ?? "unknown"
             SecurityLog.crypto.error("event=crypto.rsa_keygen outcome=failure error=\(errorDesc)")
-            throw CertificateError.keyGenerationFailed(error?.takeRetainedValue())
+            throw CertificateError.keyGenerationFailed(retainedError)
         }
         SecurityLog.crypto.debug("event=crypto.rsa_keygen outcome=success")
 
@@ -435,9 +437,11 @@ public class CertificateManager {
         SecurityLog.crypto.debug("event=crypto.rsa_keygen outcome=pending domain=\(domain, privacy: .private(mask: .hash))")
         var error: Unmanaged<CFError>?
         guard let privateKey = SecKeyCreateRandomKey(keyAttributes as CFDictionary, &error) else {
-            let errorDesc = error?.takeRetainedValue().localizedDescription ?? "unknown"
+            // takeRetainedValue() must be called exactly once for this unmanaged CFError.
+            let retainedError = error?.takeRetainedValue()
+            let errorDesc = retainedError?.localizedDescription ?? "unknown"
             SecurityLog.crypto.error("event=crypto.rsa_keygen outcome=failure domain=\(domain, privacy: .private(mask: .hash)) error=\(errorDesc)")
-            throw CertificateError.keyGenerationFailed(error?.takeRetainedValue())
+            throw CertificateError.keyGenerationFailed(retainedError)
         }
         SecurityLog.crypto.debug("event=crypto.rsa_keygen outcome=success domain=\(domain, privacy: .private(mask: .hash))")
 
