@@ -37,16 +37,15 @@ jobs:
           xcodebuild -version
           xcodebuild -list -project Trace.xcodeproj
 
-      - name: Setup Rust for QUIC
+      - name: Setup Rust for device QUIC
         if: ${{ hashFiles('ThirdParty/quiche/Cargo.toml') != '' }}
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
+          targets: aarch64-apple-ios
 
-      - name: Build QUIC framework
+      - name: Build device-only QUIC framework
         if: ${{ hashFiles('ThirdParty/quiche/Cargo.toml') != '' }}
-        run: |
-          ./Tools/QUIC/build_quiche_apple.sh
+        run: ./Tools/QUIC/build_quiche_apple.sh
 
       - name: Resolve Swift packages
         run: xcodebuild -resolvePackageDependencies -project Trace.xcodeproj -scheme Trace
